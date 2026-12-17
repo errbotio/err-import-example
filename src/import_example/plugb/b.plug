@@ -1,0 +1,12 @@
+[Core]
+Name = B
+Module = plugb
+
+[Documentation]
+Description = Example plugin B importing from a shared common module.
+
+[Python]
+Version = 3
+
+[Errbot]
+min = 6.1.0

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errbot-plugin-import-example"
+version = "0.1.0"
+description = "Example Errbot plugins demonstrating imports from a shared module."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "errbot>=6.2.1",
+    "pre-commit>=4.0",
+    "pytest>=9.0",
+    "ruff>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/errbotio/err-import-example"
+Repository = "https://github.com/errbotio/err-import-example"
+
+[project.entry-points."errbot.plugins"]
+pluga = "import_example.pluga:PluginA"
+plugb = "import_example.plugb:PluginB"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"import_example.pluga" = ["*.plug"]
+"import_example.plugb" = ["*.plug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
