@@ -1,0 +1,12 @@
+[Core]
+Name = A
+Module = pluga
+
+[Documentation]
+Description = Example plugin A importing from a shared common module.
+
+[Python]
+Version = 3
+
+[Errbot]
+min = 6.1.0
